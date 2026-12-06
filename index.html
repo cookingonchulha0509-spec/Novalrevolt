@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>NOVALREVOLT | Wear The Movement</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Syne:wght@700;800&display=swap');
         
@@ -188,7 +189,7 @@
         }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
         
-        /* SKELETON SHIMMERS (DARK & LIGHT) */
+        /* SKELETON SHIMMERS */
         .skeleton { 
             background: linear-gradient(90deg, #1F1F23 25%, #2E2E34 50%, #1F1F23 75%); 
             background-size: 200% 100%; 
@@ -229,14 +230,19 @@
         }
         @media(min-width: 768px) { header { padding: 0 36px; } }
         
-        .header-left { display: flex; align-items: center; gap: 12px; }
+        .header-left { display: flex; align-items: center; gap: 10px; }
+        .header-brand-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
         .header-logo { 
             font-family: 'Inter', sans-serif;
             font-weight: 800; 
-            font-size: 1.02rem; 
+            font-size: 1rem; 
             letter-spacing: 0.06em; 
             text-transform: uppercase; 
-            cursor: pointer; 
             color: #FFFFFF; 
         }
         .header-page-title { font-size: 1.05rem; font-weight: 700; color: #FFFFFF; letter-spacing: -0.01em; }
@@ -578,11 +584,7 @@
             padding: 4px 16px 28px;
             text-align: center;
         }
-        .pagination-info {
-            font-size: 0.74rem;
-            font-weight: 600;
-            color: var(--text-secondary);
-        }
+        .pagination-info { font-size: 0.74rem; font-weight: 600; color: var(--text-secondary); }
         .pagination-btn {
             padding: 11px 26px;
             border-radius: var(--radius-pill);
@@ -731,6 +733,23 @@
         }
         .btn-secondary:hover { background: var(--surface-color); }
         .btn-secondary:active { transform: scale(0.985); }
+
+        .btn-danger-outline {
+            width: 100%;
+            padding: 13px 18px;
+            background: #FEF2F2;
+            border: 1.5px solid #FECACA;
+            color: #DC2626;
+            border-radius: var(--radius-pill);
+            font-size: 0.82rem;
+            font-weight: 700;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        .btn-danger-outline:active { transform: scale(0.985); }
         
         /* PRODUCT DETAIL SCREEN */
         .pd-layout { display: flex; flex-direction: column; padding: 0 0 36px; }
@@ -800,7 +819,7 @@
             background: #09090B;
             color: #FFFFFF;
             min-height: calc(100vh - var(--header-height) - var(--nav-height));
-            padding: 18px 16px 36px;
+            padding: 18px 16px 42px;
         }
         @media(min-width: 768px) { .dark-panel-screen { padding: 28px 36px 48px; } }
         .account-profile-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
@@ -809,8 +828,8 @@
             width: 52px;
             height: 52px;
             border-radius: 50%;
-            background: #27272A;
-            border: 1px solid rgba(255,255,255,0.16);
+            background: linear-gradient(135deg, #27272A 0%, #18181B 100%);
+            border: 1px solid rgba(255,255,255,0.2);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -819,17 +838,17 @@
             color: #FFFFFF;
         }
         .club-banner-card {
-            background: #141417;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: var(--radius-md);
-            padding: 14px 16px;
+            background: linear-gradient(135deg, #18181B 0%, #111114 100%);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 16px;
+            padding: 15px 16px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             margin-bottom: 18px;
             cursor: pointer;
         }
-        .dark-menu-list { background: #111114; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius-md); overflow: hidden; }
+        .dark-menu-list { background: #111114; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; overflow: hidden; }
         .dark-menu-item {
             display: flex;
             align-items: center;
@@ -844,43 +863,207 @@
         .dark-menu-icon { width: 19px; height: 19px; stroke: #FFFFFF; fill: none; stroke-width: 1.8; margin-right: 14px; flex-shrink: 0; }
         .dark-menu-text { flex: 1; font-size: 0.86rem; font-weight: 600; }
 
-        /* SUPPORT CARDS */
-        .support-hero-box { padding: 14px 4px 22px; }
-        .support-hero-box h2 { font-size: 1.55rem; font-weight: 800; line-height: 1.15; margin-bottom: 8px; }
-        .support-hero-box p { font-size: 0.82rem; color: #A1A1AA; }
-        .support-action-card {
-            background: #FFFFFF;
-            color: #09090B;
-            border-radius: var(--radius-md);
-            padding: 15px 16px;
+        /* =========================================================
+           CUSTOMER SUPPORT SCREEN (100% SCREENSHOT 1000041413 MATCH)
+           ========================================================= */
+        .support-editorial-hero {
+            position: relative;
+            margin: -18px -16px 0;
+            padding: 26px 18px 26px;
+            background: radial-gradient(circle at 82% 20%, #27272A 0%, #121215 55%, #09090B 100%);
+            overflow: hidden;
+        }
+        @media(min-width: 768px) {
+            .support-editorial-hero { margin: -28px -36px 0; padding: 36px 36px 32px; }
+        }
+        .support-editorial-hero img {
+            position: absolute;
+            right: -10px;
+            top: 0;
+            width: 56%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            opacity: 0.55;
+            pointer-events: none;
+        }
+        .support-editorial-fade {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(95deg, #09090B 44%, rgba(9, 9, 11, 0.55) 75%, rgba(9, 9, 11, 0.25) 100%),
+                        linear-gradient(180deg, rgba(9,9,11,0.15) 0%, #09090B 100%);
+            pointer-events: none;
+        }
+        .support-hero-inner { position: relative; z-index: 2; max-width: 245px; }
+        .support-kicker {
+            font-size: 0.64rem;
+            font-weight: 700;
+            letter-spacing: 0.26em;
+            color: #D4D4D8;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .support-main-title {
+            font-size: 1.95rem;
+            font-weight: 900;
+            line-height: 1.04;
+            color: #FFFFFF;
+            margin-bottom: 10px;
+        }
+        .support-main-sub {
+            font-size: 0.78rem;
+            color: #D4D4D8;
+            line-height: 1.45;
+            margin-bottom: 12px;
+        }
+        .support-underline-bar { width: 42px; height: 2px; background: #FFFFFF; }
+
+        /* 2x2 SUPPORT ACTION GRID */
+        .support-grid-2x2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+        .support-tile-card {
+            background: linear-gradient(180deg, #19191D 0%, #111114 100%);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            border-radius: 14px;
+            padding: 13px 11px;
             display: flex;
             align-items: center;
-            gap: 14px;
-            margin-bottom: 12px;
+            gap: 10px;
+            color: #FFFFFF;
             cursor: pointer;
+            transition: var(--transition);
         }
-        .support-action-card:active { transform: scale(0.985); }
-        .support-card-icon { width: 38px; height: 38px; border-radius: 10px; background: #F4F4F5; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .support-card-title { font-size: 0.9rem; font-weight: 800; color: #09090B; }
-        .support-card-sub { font-size: 0.75rem; color: #52525B; margin-top: 2px; }
+        .support-tile-card:active { transform: scale(0.97); border-color: rgba(255,255,255,0.35); }
+        .support-tile-icon {
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: #FFFFFF;
+        }
+        .support-tile-title { font-size: 0.8rem; font-weight: 800; color: #FFFFFF; line-height: 1.2; }
+        .support-tile-sub { font-size: 0.66rem; color: #A1A1AA; margin-top: 2px; line-height: 1.2; }
 
-        .social-icons-row { display: flex; justify-content: center; gap: 14px; margin-top: 14px; }
-        .social-icon { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; color: #FFFFFF; background: #18181B; }
-        .social-icon svg { width: 17px; height: 17px; stroke: currentColor; stroke-width: 1.8; fill: none; }
+        /* ACCORDION FAQ ROWS */
+        .faq-accordion-item {
+            background: #141417;
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            border-radius: 12px;
+            margin-bottom: 9px;
+            overflow: hidden;
+        }
+        .faq-accordion-head {
+            padding: 13px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #F4F4F5;
+        }
+        .faq-accordion-body {
+            padding: 0 14px 13px;
+            font-size: 0.75rem;
+            color: #A1A1AA;
+            line-height: 1.5;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 10px;
+        }
+
+        /* SEND US A MESSAGE DARK GLASS BOX */
+        .support-message-card {
+            background: radial-gradient(circle at 90% 15%, #232329 0%, #121215 65%);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 18px;
+            padding: 16px;
+            margin-top: 20px;
+        }
+        .support-msg-input-box {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            background: rgba(9, 9, 11, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 9px;
+        }
+        .support-msg-input-box:focus-within { border-color: rgba(255, 255, 255, 0.45); }
+        .support-msg-input-box svg { width: 15px; height: 15px; stroke: #D4D4D8; fill: none; stroke-width: 1.8; flex-shrink: 0; }
+        .support-msg-input-box input {
+            width: 100%;
+            background: transparent;
+            color: #FFFFFF;
+            font-size: 0.78rem;
+            font-weight: 500;
+        }
+        .support-msg-input-box input::placeholder { color: #71717A; }
+
+        /* 3-COLUMN TRUST STRIP IN DARK SUPPORT */
+        .support-trust-3col {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 20px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .support-trust-cell {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .support-trust-cell svg { width: 20px; height: 20px; fill: #FFFFFF; flex-shrink: 0; }
+
+        /* DARK LUXURY SHEET FOR ABOUT & PRIVACY POLICY */
+        .dark-sheet-content {
+            background: linear-gradient(180deg, #141418 0%, #09090B 100%);
+            color: #FFFFFF;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .dark-policy-card {
+            background: #18181C;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 10px;
+        }
+        .dark-policy-card h4 {
+            font-size: 0.84rem;
+            font-weight: 800;
+            color: #FFFFFF;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .dark-policy-card p {
+            font-size: 0.77rem;
+            color: #A1A1AA;
+            line-height: 1.55;
+        }
         
         /* MODALS */
         .modal-overlay { 
             position: fixed; 
             inset: 0; 
-            background: rgba(9, 9, 11, 0.65); 
-            z-index: 20000; 
+            background: rgba(9, 9, 11, 0.72); 
+            z-index: 28000; 
             display: flex; 
             justify-content: center; 
             align-items: flex-end; 
             opacity: 0; 
             pointer-events: none; 
             transition: opacity .3s var(--ease-luxury); 
-            backdrop-filter: blur(4px); 
+            backdrop-filter: blur(5px); 
         }
         .modal-overlay.active { opacity: 1; pointer-events: auto; }
         @media (min-width: 768px) { .modal-overlay { align-items: center; padding: 20px; } }
@@ -902,7 +1085,7 @@
         }
         .modal-overlay.active .modal-content { transform: translateY(0); }
         
-        .form-group { margin-bottom: 16px; }
+        .form-group { margin-bottom: 15px; }
         .form-label { display: block; font-size: 0.7rem; margin-bottom: 6px; color: var(--text-secondary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
         .form-input { width: 100%; padding: 12px 13px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: inherit; font-size: 0.88rem; background: #FFFFFF; color: var(--text-color); }
         .form-input:focus { border-color: var(--text-color); }
@@ -921,6 +1104,8 @@
         .status-pill-badge { font-size: 0.68rem; font-weight: 700; padding: 4px 10px; border-radius: var(--radius-pill); }
         .status-pill-processing { background: var(--warning-bg); color: var(--warning-text); }
         .status-pill-delivered { background: var(--success-bg); color: var(--success-color); }
+        .status-pill-cancelled { background: #FEE2E2; color: #DC2626; }
+        .status-pill-return { background: #EDE9FE; color: #6D28D9; }
         
         /* DARK CHECKOUT SCREEN */
         .checkout-full-screen {
@@ -1084,6 +1269,44 @@
         .od-timeline-dot.done { background: #09090B; color: #FFFFFF; }
         .od-timeline-dot.current { background: #FFFFFF; border: 5px solid #09090B; }
 
+        /* PROFESSIONAL DELIVERY PARTNER CARD IN TRACK ORDER */
+        .rider-contact-card {
+            background: #F4F4F5;
+            border: 1px solid #E4E4E7;
+            border-radius: 16px;
+            padding: 13px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 10px;
+        }
+        .rider-avatar-badge {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #09090B;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+        .rider-call-pill {
+            background: #09090B;
+            color: #FFFFFF;
+            padding: 9px 15px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
         /* DARK PILL BOTTOM NAVIGATION */
         nav.bottom-nav { 
             position: fixed; 
@@ -1129,9 +1352,6 @@
         #toast.show { transform: translateX(-50%) translateY(0); }
         
         .empty-state { text-align: center; padding: 56px 20px; color: var(--text-secondary); font-size: 0.85rem; font-weight: 600; }
-
-        .legal-doc-body h4 { font-size: 0.88rem; font-weight: 800; color: var(--text-color); margin: 16px 0 6px; }
-        .legal-doc-body p { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6; }
     </style>
 </head>
 <body>
@@ -1152,7 +1372,7 @@
     <div id="global-loader" class="hidden"><div class="spinner"></div></div>
     <div id="toast"></div>
     
-    <!-- DARK HEADER -->
+    <!-- DARK HEADER WITH SHARP N MONOGRAM -->
     <header id="main-header">
         <div class="header-left">
             <button id="menu-drawer-btn" class="header-icon-btn" aria-label="Menu" onclick="window.app.navigate('more')">
@@ -1161,7 +1381,15 @@
             <button id="back-btn" class="header-icon-btn hidden" onclick="window.app.goBack()" aria-label="Back">
                 <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
             </button>
-            <div id="header-brand-title" class="header-logo" onclick="window.app.navigate('home')">NOVALREVOLT</div>
+            <div id="header-brand-title" class="header-brand-wrap" onclick="window.app.navigate('home')">
+                <svg width="24" height="24" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14 50V14L34 38V14" stroke="#FFFFFF" stroke-width="6" stroke-linecap="square"/>
+                    <path d="M30 50V26L50 50V14" stroke="#FFFFFF" stroke-width="6" stroke-linecap="square"/>
+                    <path d="M10 42L54 22" stroke="#09090B" stroke-width="4"/>
+                    <path d="M10 40L54 20" stroke="#FFFFFF" stroke-width="2.2"/>
+                </svg>
+                <span class="header-logo">NOVALREVOLT</span>
+            </div>
             <div id="header-screen-title" class="header-page-title hidden">Shop</div>
         </div>
         
@@ -1340,12 +1568,12 @@
 
             <div class="club-banner-card" onclick="window.app.navigate('shop')">
                 <div style="display:flex; align-items:center; gap:12px;">
-                    <div style="width:36px; height:36px; border-radius:10px; background:rgba(234,179,8,0.14); display:flex; align-items:center; justify-content:center; color:#FACC15;">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 14h14v2H5v-2z"/></svg>
+                    <div style="width:38px; height:38px; border-radius:11px; background:rgba(234,179,8,0.14); border:1px solid rgba(234,179,8,0.28); display:flex; align-items:center; justify-content:center; color:#FACC15;">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 14h14v2H5v-2z"/></svg>
                     </div>
                     <div>
                         <div style="font-size:0.86rem; font-weight:800; color:#FFFFFF;">NOVALREVOLT Club</div>
-                        <div style="font-size:0.7rem; color:#A1A1AA;">Exclusive drops & early member access</div>
+                        <div style="font-size:0.7rem; color:#A1A1AA;">Member drops, 3-day size exchange & priority dispatch</div>
                     </div>
                 </div>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A1A1AA" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
@@ -1354,7 +1582,7 @@
             <div class="dark-menu-list">
                 <div class="dark-menu-item" onclick="window.app.navigate('orders')">
                     <svg class="dark-menu-icon" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
-                    <span class="dark-menu-text">My Orders</span>
+                    <span class="dark-menu-text">My Orders & Returns</span>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#71717A" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </div>
                 <div class="dark-menu-item" onclick="window.app.navigate('wishlist')">
@@ -1368,17 +1596,17 @@
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#71717A" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </div>
                 <div class="dark-menu-item" onclick="window.app.navigate('support')">
-                    <svg class="dark-menu-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-                    <span class="dark-menu-text">Help & Support (WhatsApp)</span>
+                    <svg class="dark-menu-icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                    <span class="dark-menu-text">Customer Support & WhatsApp</span>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#71717A" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </div>
                 <div class="dark-menu-item" onclick="window.app.openLegalModal('privacy')">
-                    <svg class="dark-menu-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                    <span class="dark-menu-text">Privacy Policy & Terms</span>
+                    <svg class="dark-menu-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+                    <span class="dark-menu-text">Privacy Policy & 3-Day Returns</span>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#71717A" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </div>
                 <div class="dark-menu-item" onclick="window.app.openLegalModal('about')">
-                    <svg class="dark-menu-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    <svg class="dark-menu-icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
                     <span class="dark-menu-text">About NOVALREVOLT</span>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#71717A" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </div>
@@ -1390,72 +1618,196 @@
             </div>
         </div>
 
-        <!-- DEDICATED SUPPORT SCREEN -->
+        <!-- =========================================================
+             CUSTOMER SUPPORT SCREEN (100% MATCH TO SCREENSHOT 1000041413)
+             ========================================================= -->
         <div id="support-screen" class="screen dark-panel-screen">
-            <div class="support-hero-box">
-                <h2>We're Here<br>to Help</h2>
-                <p>Get direct support from our team for orders, sizing, or delivery queries.</p>
+            <!-- EDITORIAL HERO BANNER -->
+            <div class="support-editorial-hero">
+                <img id="support-hero-bg" src="" onerror="this.style.display='none'" alt="Support">
+                <div class="support-editorial-fade"></div>
+                <div class="support-hero-inner">
+                    <div class="support-kicker">CUSTOMER SUPPORT</div>
+                    <h2 class="support-main-title">We’re Here<br>To Help</h2>
+                    <p class="support-main-sub">Get quick support, answers and assistance from our team.</p>
+                    <div class="support-underline-bar"></div>
+                </div>
             </div>
 
-            <a class="support-action-card" href="https://wa.me/918272080428?text=Hi%20NOVALREVOLT%20Support%2C%20I%20need%20help%20with%20my%20order." target="_blank">
-                <div class="support-card-icon" style="background:#DCFCE7; color:#16A34A;">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-                </div>
-                <div style="flex:1;">
-                    <div class="support-card-title">WhatsApp Support</div>
-                    <div class="support-card-sub">Chat directly on +91 8272080428</div>
-                </div>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#52525B" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
-            </a>
+            <!-- 2x2 ACTION GRID -->
+            <div class="support-grid-2x2">
+                <!-- WhatsApp Support -->
+                <a class="support-tile-card" href="https://wa.me/918272080428?text=Hi%20NOVALREVOLT%20Support%2C%20I%20need%20help%20with%20my%20order." target="_blank">
+                    <div class="support-tile-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path><path d="M9.5 9.5c.3 1.2 1.8 2.8 3.2 3.3l1.1-.8c.3-.2.7-.2 1 0l1.2.8c.3.2.4.6.2 1-.4.7-1.2 1.2-2.1 1.2-2.7 0-5.6-2.9-5.6-5.6 0-.9.5-1.7 1.2-2.1.4-.2.8-.1 1 .2l.8 1.2c.2.3.2.7 0 1l-.9.8z" stroke-width="1.4"/></svg>
+                    </div>
+                    <div style="flex:1; min-width:0;">
+                        <div class="support-tile-title">WhatsApp Support</div>
+                        <div class="support-tile-sub">Chat with us</div>
+                    </div>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A1A1AA" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </a>
 
-            <a class="support-action-card" href="tel:+918272080428">
-                <div class="support-card-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#09090B" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                </div>
-                <div style="flex:1;">
-                    <div class="support-card-title">Call Customer Desk</div>
-                    <div class="support-card-sub">+91 8272080428 (10 AM – 8 PM IST)</div>
-                </div>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#52525B" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
-            </a>
+                <!-- Call Us -->
+                <a class="support-tile-card" href="tel:+918272080428">
+                    <div class="support-tile-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    </div>
+                    <div style="flex:1; min-width:0;">
+                        <div class="support-tile-title">Call Us</div>
+                        <div class="support-tile-sub">Speak to our team</div>
+                    </div>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A1A1AA" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </a>
 
-            <a class="support-action-card" href="mailto:novalrevolt47@gmail.com">
-                <div class="support-card-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#09090B" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                </div>
-                <div style="flex:1;">
-                    <div class="support-card-title">Email Us</div>
-                    <div class="support-card-sub">novalrevolt47@gmail.com</div>
-                </div>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#52525B" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
-            </a>
+                <!-- Email Us -->
+                <a class="support-tile-card" href="mailto:novalrevolt47@gmail.com">
+                    <div class="support-tile-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    </div>
+                    <div style="flex:1; min-width:0;">
+                        <div class="support-tile-title">Email Us</div>
+                        <div class="support-tile-sub">Send an email</div>
+                    </div>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A1A1AA" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </a>
 
-            <div class="support-action-card" onclick="window.app.openLegalModal('faq')">
-                <div class="support-card-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#09090B" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                <!-- Order Help -->
+                <div class="support-tile-card" onclick="window.app.openOrderHelpModal()">
+                    <div class="support-tile-icon">
+                        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                    </div>
+                    <div style="flex:1; min-width:0;">
+                        <div class="support-tile-title">Order Help</div>
+                        <div class="support-tile-sub">Get order assistance</div>
+                    </div>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A1A1AA" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </div>
-                <div style="flex:1;">
-                    <div class="support-card-title">FAQs & Sizing Guide</div>
-                    <div class="support-card-sub">Shipping timelines, returns & exchange info</div>
-                </div>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#52525B" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </div>
 
-            <div style="text-align:center; margin-top:28px;">
-                <div style="font-size:0.78rem; font-weight:700; color:#D4D4D8;">Follow Us</div>
-                <div class="social-icons-row">
-                    <a href="https://instagram.com/novelrevolt" target="_blank" class="social-icon" aria-label="Instagram">
-                        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-                    </a>
-                    <a href="https://www.youtube.com/@NOVALREVOLT-r3d" target="_blank" class="social-icon" aria-label="YouTube">
-                        <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
-                    </a>
-                    <a href="https://wa.me/918272080428" target="_blank" class="social-icon" aria-label="WhatsApp">
-                        <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-                    </a>
+            <!-- FREQUENTLY ASKED QUESTIONS HEADER -->
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+                <div style="display:flex; align-items:center; gap:9px;">
+                    <span style="width:2.5px; height:16px; background:#FFFFFF;"></span>
+                    <h3 style="font-size:0.95rem; font-weight:800; color:#FFFFFF;">Frequently Asked Questions</h3>
                 </div>
-                <div style="font-family:'Syne', sans-serif; font-weight:800; font-size:0.95rem; letter-spacing:0.14em; margin-top:22px;">NOVALREVOLT</div>
-                <div style="font-size:0.58rem; letter-spacing:0.24em; color:#71717A; margin-top:3px;">WEAR THE MOVEMENT</div>
+                <span onclick="window.app.openLegalModal('faq')" style="font-size:0.74rem; font-weight:600; color:#D4D4D8; display:inline-flex; align-items:center; gap:3px; cursor:pointer;">
+                    View All
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </span>
+            </div>
+
+            <!-- INTERACTIVE FAQ ACCORDION ITEMS -->
+            <div id="support-faq-list">
+                <div class="faq-accordion-item">
+                    <div class="faq-accordion-head" onclick="window.app.toggleFaqItem(this)">
+                        <span>How can I track my order?</span>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A1A1AA" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                    <div class="faq-accordion-body hidden">Open <strong>Account → My Orders & Returns</strong> and tap your confirmed order to view live shipment milestones, courier tracking link, and assigned delivery executive details.</div>
+                </div>
+
+                <div class="faq-accordion-item">
+                    <div class="faq-accordion-head" onclick="window.app.toggleFaqItem(this)">
+                        <span>What is your return policy?</span>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A1A1AA" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                    <div class="faq-accordion-body hidden">Every order is backed by our <strong>3-Day Return & Size Exchange Policy</strong> from delivery. Submit a request inside Order Details with a garment photo for doorstep pickup and direct UPI/Bank refund.</div>
+                </div>
+
+                <div class="faq-accordion-item">
+                    <div class="faq-accordion-head" onclick="window.app.toggleFaqItem(this)">
+                        <span>How do I pay using UPI?</span>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A1A1AA" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                    <div class="faq-accordion-body hidden">Choose <strong>UPI / QR Payment</strong> at checkout to get an instant ₹80 discount per item. Scan the QR code with GPay, PhonePe, Paytm, or BHIM for automatic confirmation.</div>
+                </div>
+
+                <div class="faq-accordion-item">
+                    <div class="faq-accordion-head" onclick="window.app.toggleFaqItem(this)">
+                        <span>Can I cancel my order?</span>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A1A1AA" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                    <div class="faq-accordion-body hidden">Yes, you can cancel any order in one tap from <strong>My Orders</strong> before our studio confirms it for packing.</div>
+                </div>
+            </div>
+
+            <!-- SEND US A MESSAGE CARD -->
+            <div class="support-message-card">
+                <div style="display:flex; align-items:flex-start; gap:10px; margin-bottom:14px;">
+                    <span style="width:2.5px; height:32px; background:#FFFFFF; margin-top:2px;"></span>
+                    <div>
+                        <div style="font-size:0.96rem; font-weight:800; color:#FFFFFF;">Send Us a Message</div>
+                        <div style="font-size:0.72rem; color:#A1A1AA; margin-top:2px;">Fill out the form and we’ll get back to you soon.</div>
+                    </div>
+                </div>
+
+                <form id="support-message-form" onsubmit="window.app.submitSupportMessage(event)">
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                        <div class="support-msg-input-box">
+                            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                            <input type="text" id="sup-msg-name" required placeholder="Your Name *">
+                        </div>
+                        <div class="support-msg-input-box">
+                            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"></rect><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            <input type="email" id="sup-msg-email" required placeholder="Your Email *">
+                        </div>
+                    </div>
+
+                    <div class="support-msg-input-box">
+                        <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline></svg>
+                        <input type="text" id="sup-msg-order" placeholder="Order ID (Optional)">
+                    </div>
+
+                    <div class="support-msg-input-box" style="margin-bottom:12px;">
+                        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                        <input type="text" id="sup-msg-text" required placeholder="Your Message *">
+                    </div>
+
+                    <button type="submit" id="btn-send-sup-msg" style="width:100%; padding:13px 18px; border-radius:999px; background:#FFFFFF; color:#09090B; font-size:0.86rem; font-weight:800; display:flex; align-items:center; justify-content:center; gap:7px;">
+                        Send Message
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </button>
+                </form>
+            </div>
+
+            <!-- 3-COLUMN TRUST STRIP -->
+            <div class="support-trust-3col">
+                <div class="support-trust-cell">
+                    <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10" stroke="#09090B" stroke-width="2.2" fill="none"/></svg>
+                    <div>
+                        <div style="font-size:0.7rem; font-weight:800; color:#FFFFFF; line-height:1.15;">Secure Support</div>
+                        <div style="font-size:0.58rem; color:#A1A1AA; margin-top:2px;">Your privacy matters</div>
+                    </div>
+                </div>
+                <div class="support-trust-cell">
+                    <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <div>
+                        <div style="font-size:0.7rem; font-weight:800; color:#FFFFFF; line-height:1.15;">Helpful Team</div>
+                        <div style="font-size:0.58rem; color:#A1A1AA; margin-top:2px;">Always here for you</div>
+                    </div>
+                </div>
+                <div class="support-trust-cell">
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <div>
+                        <div style="font-size:0.7rem; font-weight:800; color:#FFFFFF; line-height:1.15;">Customer First</div>
+                        <div style="font-size:0.58rem; color:#A1A1AA; margin-top:2px;">Because you matter</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SHARP N MONOGRAM BRAND FOOTER -->
+            <div style="text-align:center; padding-top:20px;">
+                <div style="display:inline-flex; align-items:center; gap:9px; justify-content:center;">
+                    <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 50V14L34 38V14" stroke="#FFFFFF" stroke-width="6" stroke-linecap="square"/>
+                        <path d="M30 50V26L50 50V14" stroke="#FFFFFF" stroke-width="6" stroke-linecap="square"/>
+                        <path d="M10 42L54 22" stroke="#09090B" stroke-width="4"/>
+                        <path d="M10 40L54 20" stroke="#FFFFFF" stroke-width="2.2"/>
+                    </svg>
+                    <span style="font-family:'Inter', sans-serif; font-weight:800; font-size:1.05rem; letter-spacing:0.08em; color:#FFFFFF;">NOVALREVOLT</span>
+                </div>
+                <div style="font-size:0.58rem; letter-spacing:0.26em; color:#A1A1AA; margin-top:6px; font-weight:600;">STYLE &nbsp;•&nbsp; SUPPORT &nbsp;•&nbsp; TRUST</div>
             </div>
         </div>
 
@@ -1492,6 +1844,7 @@
                 <button class="filter-pill" onclick="window.app.filterOrders('processing', this)">Processing</button>
                 <button class="filter-pill" onclick="window.app.filterOrders('shipped', this)">Shipped</button>
                 <button class="filter-pill" onclick="window.app.filterOrders('delivered', this)">Delivered</button>
+                <button class="filter-pill" onclick="window.app.filterOrders('returns', this)">Returns</button>
             </div>
             <div id="orders-container" class="content-wrapper"></div>
             <div id="orders-pagination-bar" class="pagination-bar hidden">
@@ -1505,6 +1858,20 @@
         
         <!-- PRODUCT DETAIL SCREEN -->
         <div id="product-detail-screen" class="screen"><div id="pd-content"></div></div>
+    </div>
+
+    <!-- ORDER HELP INTERACTIVE MODAL -->
+    <div id="order-help-modal" class="modal-overlay">
+        <div class="modal-content dark-sheet-content">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid rgba(255,255,255,0.1);">
+                <div style="display:flex; align-items:center; gap:9px;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline></svg>
+                    <h3 style="font-size:1.05rem; font-weight:800; color:#FFFFFF;">Order Assistance</h3>
+                </div>
+                <button style="font-size:1.6rem; line-height:1; color:#FFFFFF; padding:4px;" onclick="window.app.closeOrderHelpModal()">&times;</button>
+            </div>
+            <div id="order-help-body"></div>
+        </div>
     </div>
     
     <!-- AUTH MODAL -->
@@ -1730,22 +2097,105 @@
             </button>
         </div>
 
-        <div style="position:relative; height:140px; background:#18181B; flex-shrink:0; overflow:hidden;">
+        <div style="position:relative; height:135px; background:#18181B; flex-shrink:0; overflow:hidden;">
             <img id="od-sheet-banner" src="" onerror="this.style.display='none'" style="width:100%; height:100%; object-fit:cover; opacity:0.65;" alt="Order Banner">
             <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(9,9,11,0.3) 0%, rgba(9,9,11,0.85) 100%);"></div>
         </div>
 
-        <div id="od-sheet-body" style="background:#FFFFFF; color:#09090B; border-radius:24px 24px 0 0; margin-top:-22px; position:relative; z-index:2; flex:1; padding:22px 18px 34px;"></div>
+        <div id="od-sheet-body" style="background:#FFFFFF; color:#09090B; border-radius:24px 24px 0 0; margin-top:-22px; position:relative; z-index:2; flex:1; padding:22px 18px 36px;"></div>
     </div>
 
-    <!-- LEGAL, PRIVACY POLICY, ABOUT & FAQ MODAL -->
-    <div id="legal-modal" class="modal-overlay">
+    <!-- 3-DAY RETURN (REFUND) & EXCHANGE REQUEST MODAL -->
+    <div id="return-request-modal" class="modal-overlay">
         <div class="modal-content">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border-color);">
-                <h3 id="legal-modal-title" style="font-size:1.1rem; font-weight:800;">Privacy Policy</h3>
-                <button style="font-size:1.6rem; line-height:1; color:var(--text-color); padding:4px;" onclick="window.app.closeLegalModal()">&times;</button>
+                <h3 id="ret-modal-title" style="font-size:1.08rem; font-weight:800;">Return / Exchange Request</h3>
+                <button style="font-size:1.6rem; line-height:1; color:var(--text-color); padding:4px;" onclick="window.app.closeReturnModal()">&times;</button>
             </div>
-            <div id="legal-modal-body" class="legal-doc-body"></div>
+            <form id="return-request-form" onsubmit="window.app.submitReturnRequest(event)">
+                <input type="hidden" id="ret-order-id">
+                <div class="form-group">
+                    <label class="form-label">Request Type</label>
+                    <select id="ret-type" class="form-input" onchange="window.app.toggleReturnFormFields()" required>
+                        <option value="Exchange">Exchange Size / Replacement</option>
+                        <option value="Return">Return & Full Refund</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="ret-exchange-size-group">
+                    <label class="form-label">Select New Size Needed</label>
+                    <select id="ret-new-size" class="form-input">
+                        <option value="S">S (Small)</option>
+                        <option value="M" selected>M (Medium)</option>
+                        <option value="L">L (Large)</option>
+                        <option value="XL">XL (Extra Large)</option>
+                        <option value="XXL">XXL</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Issue / Reason *</label>
+                    <select id="ret-reason-select" class="form-input" style="margin-bottom:8px;" required>
+                        <option value="Size fit issue">Size fit issue (Too tight / Too loose)</option>
+                        <option value="Damaged or defective piece">Damaged or defective piece</option>
+                        <option value="Wrong item or size delivered">Wrong item or size delivered</option>
+                        <option value="Fabric or print quality issue">Fabric or print quality issue</option>
+                        <option value="Other">Other reason</option>
+                    </select>
+                    <textarea id="ret-notes" class="form-input" required placeholder="Describe the issue clearly so our team can verify quickly..." style="min-height:68px; resize:vertical;"></textarea>
+                </div>
+
+                <div class="form-group" style="background:var(--surface-color); padding:12px; border-radius:12px; border:1px solid var(--border-color);">
+                    <label class="form-label">Upload Product Photo (Mandatory) *</label>
+                    <input type="file" id="ret-image-file" accept="image/*" required style="font-size:0.8rem; width:100%;">
+                    <div id="ret-img-preview-box" class="hidden" style="margin-top:10px;">
+                        <img id="ret-img-preview" src="" alt="Preview" style="width:74px; height:84px; object-fit:cover; border-radius:8px; border:1px solid var(--border-color);">
+                    </div>
+                    <p style="font-size:0.7rem; color:var(--text-secondary); margin-top:6px;">Upload a clear photo showing the garment & tag.</p>
+                </div>
+
+                <div id="ret-refund-payment-group" class="hidden" style="background:#F8FAFC; padding:13px; border-radius:12px; border:1px solid #CBD5E1; margin-bottom:16px;">
+                    <label class="form-label" style="color:#09090B;">Where Should We Send Your Refund?</label>
+                    <select id="ret-refund-method" class="form-input" style="margin-bottom:10px;" onchange="window.app.toggleRefundMethodInputs()">
+                        <option value="UPI">UPI ID (Instant Transfer)</option>
+                        <option value="BANK">Bank Account (NEFT / IMPS)</option>
+                    </select>
+
+                    <div id="ret-upi-box">
+                        <input type="text" id="ret-upi-id" class="form-input" placeholder="Enter your UPI ID (e.g. name@okaxis)">
+                    </div>
+
+                    <div id="ret-bank-box" class="hidden" style="display:flex; flex-direction:column; gap:8px;">
+                        <input type="text" id="ret-bank-holder" class="form-input" placeholder="Account Holder Name">
+                        <input type="text" id="ret-bank-acc" class="form-input" placeholder="Account Number">
+                        <input type="text" id="ret-bank-ifsc" class="form-input" placeholder="IFSC Code (e.g. SBIN0001234)" style="text-transform:uppercase;">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary" id="btn-submit-return">Confirm Request</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- DARK LUXURY PRIVACY POLICY, ABOUT & FAQ MODAL -->
+    <div id="legal-modal" class="modal-overlay">
+        <div class="modal-content dark-sheet-content">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid rgba(255,255,255,0.12);">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <svg width="26" height="26" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 50V14L34 38V14" stroke="#FFFFFF" stroke-width="6" stroke-linecap="square"/>
+                        <path d="M30 50V26L50 50V14" stroke="#FFFFFF" stroke-width="6" stroke-linecap="square"/>
+                        <path d="M10 42L54 22" stroke="#09090B" stroke-width="4"/>
+                        <path d="M10 40L54 20" stroke="#FFFFFF" stroke-width="2.2"/>
+                    </svg>
+                    <div>
+                        <h3 id="legal-modal-title" style="font-size:1.05rem; font-weight:800; color:#FFFFFF;">Privacy Policy</h3>
+                        <div style="font-size:0.62rem; letter-spacing:0.2em; color:#A1A1AA; text-transform:uppercase;">NOVALREVOLT STUDIO</div>
+                    </div>
+                </div>
+                <button style="font-size:1.6rem; line-height:1; color:#FFFFFF; padding:4px;" onclick="window.app.closeLegalModal()">&times;</button>
+            </div>
+            <div id="legal-modal-body"></div>
         </div>
     </div>
 
@@ -1774,7 +2224,7 @@
         <p style="color: var(--text-secondary); font-size: 0.86rem; margin-top: 8px;">Your order has been received and is being prepared for dispatch.</p>
     </div>
 
-    <!-- FULL SCREEN QR PAYMENT GATEWAY (WITH qrup.png HEADER & CRISP SYMMETRICAL BRACKETS) -->
+    <!-- FULL SCREEN QR PAYMENT GATEWAY -->
     <div id="payment-gateway-screen" class="hidden" style="position:fixed;inset:0;background:#09090B;z-index:99999;display:flex;flex-direction:column;transform:translateZ(0);">
         <div id="pg-main-ui" style="flex:1; display:flex; flex-direction:column; overflow-y:auto; overflow-x:hidden; position:relative;">
             <div style="padding: 14px 16px; display:flex; justify-content:space-between; align-items:center; color:#FFFFFF; flex-shrink: 0; position:relative; z-index:3;">
@@ -1783,7 +2233,6 @@
                 <div style="width:28px;"></div>
             </div>
 
-            <!-- TOP BANNER AREA SHOWING qrup.png -->
             <div style="position:relative; padding: 6px 16px 20px; flex-shrink: 0; text-align:center;">
                 <img id="gw-qrup-banner" src="qrup.png" onerror="this.style.display='none'; document.getElementById('gw-qrup-fallback').classList.remove('hidden');" style="width:100%; max-height:112px; object-fit:contain; border-radius:14px; margin:0 auto 10px;" alt="Scan & Pay">
                 <div id="gw-qrup-fallback" class="hidden" style="text-align:left; padding:4px 2px 6px;">
@@ -1805,7 +2254,6 @@
                     </div>
                 </div>
 
-                <!-- SYMMETRICAL 4-CORNER CURVED BRACKETS -->
                 <div class="qr-bracket-box">
                     <span class="qr-corner qr-corner-tl"></span>
                     <span class="qr-corner qr-corner-tr"></span>
@@ -1924,6 +2372,7 @@
 
         const SHOP_PAGE_SIZE = 6;
         const ORDERS_PAGE_SIZE = 5;
+        const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
         
         const state = {
             products: [],
@@ -2001,7 +2450,24 @@
             });
         };
 
-        // PROPER SKELETON GENERATORS
+        async function compressImageToBase64(file) {
+            if (window.imageCompression) {
+                const compressed = await window.imageCompression(file, { maxSizeMB: 0.35, maxWidthOrHeight: 1080, useWebWorker: true });
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.readAsDataURL(compressed);
+                    reader.onloadend = () => resolve(reader.result);
+                    reader.onerror = reject;
+                });
+            }
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onloadend = () => resolve(reader.result);
+                reader.onerror = reject;
+            });
+        }
+
         const getProductCardSkeletonHtml = (count = 4) => {
             return Array(count).fill(`
                 <div class="skeleton-card-wrap skeleton">
@@ -2049,7 +2515,7 @@
         
         window.app = { history: [], countdownInterval: null, currentOrderData: null, processingOrder: false, heroTimer: null, gatewayLockRef: null };
 
-        // ON-DEMAND MACRODROID LISTENER (ATTACHES ONLY DURING ACTIVE UPI PAYMENT)
+        // ON-DEMAND MACRODROID LISTENER
         const startGatewayLockListener = () => {
             if (!db) return;
             stopGatewayLockListener();
@@ -2105,11 +2571,10 @@
                 'cart': 'Cart',
                 'orders': 'My Orders',
                 'wishlist': 'Wishlist',
-                'support': 'Support',
                 'product-detail': 'Details'
             };
 
-            if (screenId === 'home' || screenId === 'more') {
+            if (screenId === 'home' || screenId === 'more' || screenId === 'support') {
                 menuBtn?.classList.remove('hidden');
                 backBtn?.classList.add('hidden');
                 brandTitle?.classList.remove('hidden');
@@ -2155,6 +2620,13 @@
             if (screenId === 'wishlist') renderWishlist();
             if (screenId === 'shop') ensureAllProductsAndRenderShop();
             if (screenId === 'more') updateAccountUI();
+            if (screenId === 'support') {
+                const supHero = document.getElementById('support-hero-bg');
+                if (supHero && state.banners[0]) {
+                    supHero.src = resolveMediaUrl(state.banners[0].image || state.banners[0].imageUrl);
+                    supHero.style.display = 'block';
+                }
+            }
             if (screenId === 'home') { 
                 if (state.products.length === 0) fetchHomeData(); 
                 else renderHomeTrendingProducts(state.products); 
@@ -2177,7 +2649,7 @@
             }
         };
 
-        // LIGHTWEIGHT INITIAL LOAD (ONLY WHAT USER SEES ON HOME SCREEN)
+        // LIGHTWEIGHT INITIAL LOAD
         const fetchHomeData = async () => {
             showSkeletonProducts();
             try {
@@ -2225,7 +2697,6 @@
             }
         };
 
-        // FULL CATALOG FETCH ONLY WHEN SHOP / SEARCH / WISHLIST NEEDS IT
         const ensureAllProductsLoaded = async () => {
             if (state.allProductsLoaded || !db) return;
             try {
@@ -2248,7 +2719,6 @@
             renderShop();
         };
 
-        // ADMIN-MANAGED CATEGORIES RENDERER
         const renderCategoriesUI = () => {
             const dock = document.getElementById('home-category-dock');
             const shopPills = document.getElementById('shop-category-pills');
@@ -2373,7 +2843,6 @@
             }
         };
 
-        // SMART CART MERGE HELPER (Merges quantity if same product + size + color)
         const addItemToCartMerged = (itemObj) => {
             const existing = state.cart.find(i =>
                 i.productId === itemObj.productId &&
@@ -2405,7 +2874,6 @@
             showToast('Added to Cart');
         };
 
-        // HOME SCREEN TRENDING CARDS
         const renderHomeTrendingProducts = (productsToRender, isSearch = false) => {
             const grid = document.getElementById('home-product-grid');
             if (!grid) return;
@@ -2443,7 +2911,6 @@
             }).join('');
         };
         
-        // SHOP & WISHLIST CARDS (100% MATCH TO HOME SCREEN CARD PROPORTIONS)
         const getProductCardHtml = (p) => {
             const mediaSrc = p.imageUrl || (p.images ? p.images[0] : null) || p.image;
             const imgUrl = resolveMediaUrl(mediaSrc);
@@ -2714,8 +3181,8 @@
                             <div class="pd-accordion-body">${product.description || 'Crafted from 100% heavyweight combed cotton with drop-shoulder streetwear construction, double-needle ribbed collar, and high-density print finish.'}</div>
                         </div>
                         <div class="pd-accordion-item">
-                            Delivery & Returns
-                            <div class="pd-accordion-body">Free express shipping across India. Prepaid UPI orders ship within 24 hours. Easy 7-day size exchange available.</div>
+                            Delivery & 3-Day Return Policy
+                            <div class="pd-accordion-body">Free express shipping across India. Prepaid UPI orders ship within 24 hours. Easy 3-day doorstep pickup for size exchange or full refund after delivery.</div>
                         </div>
                     </div>
                     
@@ -2851,6 +3318,125 @@
         window.app.handleEmailAuth = async (e) => { e.preventDefault(); const email = document.getElementById('auth-email')?.value, pass = document.getElementById('auth-pass')?.value; if (!email || !pass) return; showLoader(); try { let cred = state.authMode === 'signup' ? await createUserWithEmailAndPassword(auth, email, pass) : await signInWithEmailAndPassword(auth, email, pass); state.user = cred.user; state.userId = cred.user.uid; state.ordersLoadedForUser = null; localStorage.setItem('novarevolt_userid', state.userId); updateAccountUI(); showToast(state.authMode === 'signup' ? "Account created" : "Signed in"); window.app.closeAuth(); if (document.getElementById('cart-screen')?.classList.contains('active')) window.app.openCheckout(); else if (document.getElementById('orders-screen')?.classList.contains('active')) fetchAndRenderOrders(true); } catch (err) { showToast(err.message.replace('Firebase: ', '')); } finally { hideLoader(); } };
         window.app.handleGoogleLogin = async () => { showLoader(); try { const result = await signInWithPopup(auth, googleProvider); state.user = result.user; state.userId = result.user.uid; state.ordersLoadedForUser = null; localStorage.setItem('novarevolt_userid', state.userId); updateAccountUI(); showToast("Signed in"); window.app.closeAuth(); if (document.getElementById('cart-screen')?.classList.contains('active')) window.app.openCheckout(); else if (document.getElementById('orders-screen')?.classList.contains('active')) fetchAndRenderOrders(true); } catch (err) { showToast("Sign in failed"); } finally { hideLoader(); } };
 
+        // =========================================================
+        // SUPPORT FAQ ACCORDION, SEND MESSAGE & ORDER HELP MODAL
+        // =========================================================
+        window.app.toggleFaqItem = (headEl) => {
+            const body = headEl?.nextElementSibling;
+            const arrow = headEl?.querySelector('svg');
+            if (!body) return;
+            const isHidden = body.classList.contains('hidden');
+            body.classList.toggle('hidden');
+            if (arrow) {
+                arrow.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+            }
+        };
+
+        window.app.submitSupportMessage = async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('sup-msg-name')?.value.trim();
+            const email = document.getElementById('sup-msg-email')?.value.trim();
+            const orderId = document.getElementById('sup-msg-order')?.value.trim() || 'N/A';
+            const message = document.getElementById('sup-msg-text')?.value.trim();
+            if (!name || !email || !message) return showToast('Please fill required fields');
+
+            const btn = document.getElementById('btn-send-sup-msg');
+            if (btn) { btn.disabled = true; btn.innerText = 'Sending...'; }
+            showLoader();
+            try {
+                if (db) {
+                    await push(ref(db, 'supportMessages'), {
+                        userId: state.userId,
+                        name,
+                        email,
+                        orderId,
+                        message,
+                        timestamp: new Date().toISOString()
+                    });
+                }
+                document.getElementById('support-message-form')?.reset();
+                showToast('Message sent! Our team will reply shortly.');
+            } catch (err) {
+                // Direct WhatsApp fallback if database rules restrict supportMessages
+                const waUrl = `https://wa.me/918272080428?text=${encodeURIComponent(`Hi NOVALREVOLT Support,\nName: ${name}\nOrder ID: ${orderId}\nQuery: ${message}`)}`;
+                window.open(waUrl, '_blank');
+                showToast('Redirecting to WhatsApp Support...');
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = 'Send Message <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"></polyline></svg>';
+                }
+                hideLoader();
+            }
+        };
+
+        window.app.openOrderHelpModal = async () => {
+            const modal = document.getElementById('order-help-modal');
+            const body = document.getElementById('order-help-body');
+            if (!modal || !body) return;
+
+            modal.classList.add('active');
+            body.innerHTML = `<div class="skeleton" style="height:68px; border-radius:12px; margin-bottom:10px;"></div><div class="skeleton" style="height:68px; border-radius:12px;"></div>`;
+
+            // Ensure user orders are loaded if logged in
+            if ((state.user || !state.userId.startsWith('user_')) && state.ordersLoadedForUser !== state.userId && db) {
+                try {
+                    const userOrdersQuery = query(ref(db, 'orders'), orderByChild('userId'), equalTo(state.userId));
+                    const snap = await get(userOrdersQuery);
+                    if (snap.exists()) {
+                        const data = snap.val();
+                        state.orders = Object.keys(data).map(k => ({ id: k, ...data[k] })).sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+                    }
+                    state.ordersLoadedForUser = state.userId;
+                } catch (e) {}
+            }
+
+            const recentOrdersHtml = state.orders.length > 0
+                ? `<div style="margin-bottom:16px;">
+                    <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#A1A1AA; margin-bottom:8px;">Select Your Order for Instant Action</div>
+                    ${state.orders.slice(0, 3).map(o => {
+                        const firstItem = o.items?.[0] || {};
+                        const shortId = o.id.substring(1, 9).toUpperCase();
+                        return `<div onclick="window.app.closeOrderHelpModal(); window.app.openOrderDetailSheet('${o.id}');" style="background:#18181C; border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:11px 12px; display:flex; align-items:center; gap:11px; margin-bottom:8px; cursor:pointer;">
+                            <img src="${resolveMediaUrl(firstItem.image)}" style="width:44px; height:50px; border-radius:8px; object-fit:cover; background:#27272A;" alt="">
+                            <div style="flex:1; min-width:0;">
+                                <div style="font-size:0.82rem; font-weight:800; color:#FFFFFF;">#${shortId} • ${firstItem.title || 'Order'}</div>
+                                <div style="font-size:0.7rem; color:#A1A1AA; margin-top:2px;">Status: ${o.status || 'Pending'} • ${formatCurrency(o.totalAmount)}</div>
+                            </div>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </div>`;
+                    }).join('')}
+                </div>`
+                : `<div style="background:#18181C; border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:13px; margin-bottom:16px; font-size:0.78rem; color:#A1A1AA;">
+                    No recent orders found on this session. Sign in or pick an issue below to chat directly with support.
+                </div>`;
+
+            const quickIssues = [
+                { title: 'Where is my parcel?', sub: 'Live courier & delivery timeline check', msg: 'Hi NOVALREVOLT Support, I need a live delivery status update on my order.' },
+                { title: 'Cancel Order (Before Dispatch)', sub: 'Cancel unconfirmed order immediately', msg: 'Hi NOVALREVOLT Support, please help me cancel my recent pending order.' },
+                { title: '3-Day Size Exchange / Return Pickup', sub: 'Schedule doorstep pickup or refund', msg: 'Hi NOVALREVOLT Support, I want to request a 3-day size exchange / return pickup.' },
+                { title: 'UPI Payment / Refund Query', sub: 'Verify UPI transaction or refund UTR', msg: 'Hi NOVALREVOLT Support, I have a question regarding my UPI payment / refund.' }
+            ];
+
+            body.innerHTML = `
+                ${recentOrdersHtml}
+                <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#A1A1AA; margin-bottom:8px;">Quick Assistance Topics</div>
+                ${quickIssues.map(q => `
+                    <a href="https://wa.me/918272080428?text=${encodeURIComponent(q.msg)}" target="_blank" style="background:#18181C; border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:12px 13px; display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; color:#FFFFFF;">
+                        <div>
+                            <div style="font-size:0.82rem; font-weight:700; color:#FFFFFF;">${q.title}</div>
+                            <div style="font-size:0.7rem; color:#A1A1AA; margin-top:2px;">${q.sub}</div>
+                        </div>
+                        <span style="font-size:0.68rem; font-weight:700; background:#FFFFFF; color:#09090B; padding:5px 10px; border-radius:99px; flex-shrink:0;">Chat →</span>
+                    </a>
+                `).join('')}
+            `;
+        };
+
+        window.app.closeOrderHelpModal = () => {
+            document.getElementById('order-help-modal')?.classList.remove('active');
+        };
+
         // SAVED ADDRESS BOOK MODAL HANDLERS
         window.app.openSavedAddressModal = () => {
             try {
@@ -2876,60 +3462,100 @@
             showToast('Address Saved');
         };
 
-        // PRIVACY POLICY, ABOUT ME, SIZE CHART & FAQS MODAL
+        // DARK LUXURY PRIVACY POLICY, ABOUT ME, SIZE CHART & FAQS MODAL
         window.app.openLegalModal = (type) => {
             const titleEl = document.getElementById('legal-modal-title');
             const bodyEl = document.getElementById('legal-modal-body');
             if (!titleEl || !bodyEl) return;
 
             if (type === 'privacy') {
-                titleEl.innerText = 'Privacy Policy & Terms';
+                titleEl.innerText = 'Privacy Policy & 3-Day Returns';
                 bodyEl.innerHTML = `
-                    <h4>1. Information We Collect</h4>
-                    <p>When you browse or place an order on NOVALREVOLT, we collect your name, phone number, email address, shipping address, state, PIN code, and optional GPS coordinates solely to process and deliver your garments accurately.</p>
-                    <h4>2. Payment Security</h4>
-                    <p>All UPI and digital transactions are processed securely through encrypted payment rails. NOVALREVOLT never stores your bank credentials or UPI PIN.</p>
-                    <h4>3. Order Tracking & Communications</h4>
-                    <p>Your contact details are used to send order confirmations, dispatch alerts, and WhatsApp delivery updates. We never sell or rent customer data to third parties.</p>
-                    <h4>4. Returns & Exchanges</h4>
-                    <p>Unused garments with original tags intact are eligible for size exchange within 7 days of delivery. Contact our WhatsApp support desk with your Order ID to initiate an exchange.</p>
+                    <div class="dark-policy-card">
+                        <h4>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            1. 3-Day Return & Exchange Window
+                        </h4>
+                        <p>Every NOVALREVOLT order carries a 72-hour (3-day) return and size exchange window starting from delivery. Garments must be unworn, unwashed, with original tags attached.</p>
+                    </div>
+                    <div class="dark-policy-card">
+                        <h4>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                            2. Doorstep Pickup & Instant Refund
+                        </h4>
+                        <p>Once approved, our rider picks up the parcel at your scheduled slot. Refunds are transferred directly to your UPI ID or Bank Account with a live UTR reference.</p>
+                    </div>
+                    <div class="dark-policy-card">
+                        <h4>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            3. Data Protection & Encrypted Checkout
+                        </h4>
+                        <p>Your shipping address, phone number, GPS pin, and refund details are encrypted and used exclusively for delivery and payout processing. We never share customer data with third parties.</p>
+                    </div>
                 `;
             } else if (type === 'about') {
                 titleEl.innerText = 'About NOVALREVOLT';
                 bodyEl.innerHTML = `
-                    <h4>Wear The Movement</h4>
-                    <p>Founded in India, NOVALREVOLT is an independent contemporary streetwear label built around heavyweight fabrics, structured silhouettes, and bold monochrome design.</p>
-                    <h4>Craft & Construction</h4>
-                    <p>Every hoodie, oversized tee, and outer layer is cut from high-GSM combed cotton engineered for structure, durability, and everyday comfort.</p>
-                    <h4>Studio Contact</h4>
-                    <p>Direct Support: +91 8272080428<br>Email: novalrevolt47@gmail.com<br>Instagram: @novelrevolt</p>
+                    <div class="dark-policy-card" style="background:linear-gradient(135deg, #1E1E24 0%, #121215 100%);">
+                        <div style="font-size:0.62rem; letter-spacing:0.24em; color:#A1A1AA; text-transform:uppercase; margin-bottom:4px;">OUR MANIFESTO</div>
+                        <h4 style="font-size:1rem;">Wear The Movement</h4>
+                        <p>Founded in India, NOVALREVOLT is an independent contemporary streetwear house built around heavyweight combed cotton, architectural drop-shoulder silhouettes, and bold monochrome expression.</p>
+                    </div>
+                    <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:10px;">
+                        <div class="dark-policy-card" style="text-align:center; margin-bottom:0; padding:12px 6px;">
+                            <div style="font-size:0.86rem; font-weight:900; color:#FFFFFF;">280 GSM</div>
+                            <div style="font-size:0.64rem; color:#A1A1AA; margin-top:2px;">Heavy Fabric</div>
+                        </div>
+                        <div class="dark-policy-card" style="text-align:center; margin-bottom:0; padding:12px 6px;">
+                            <div style="font-size:0.86rem; font-weight:900; color:#FFFFFF;">3-Day</div>
+                            <div style="font-size:0.64rem; color:#A1A1AA; margin-top:2px;">Easy Swap</div>
+                        </div>
+                        <div class="dark-policy-card" style="text-align:center; margin-bottom:0; padding:12px 6px;">
+                            <div style="font-size:0.86rem; font-weight:900; color:#FFFFFF;">24 Hr</div>
+                            <div style="font-size:0.64rem; color:#A1A1AA; margin-top:2px;">UPI Dispatch</div>
+                        </div>
+                    </div>
+                    <div class="dark-policy-card">
+                        <h4>Studio Concierge & Channels</h4>
+                        <p>WhatsApp & Call: +91 8272080428<br>Email: novalrevolt47@gmail.com<br>Instagram: @novelrevolt</p>
+                    </div>
                 `;
             } else if (type === 'faq') {
-                titleEl.innerText = 'Frequently Asked Questions';
+                titleEl.innerText = 'Help & FAQs';
                 bodyEl.innerHTML = `
-                    <h4>How fast is shipping?</h4>
-                    <p>Prepaid UPI orders are dispatched within 24 hours and delivered in 3–5 business days. Cash on Delivery orders take 5–7 business days.</p>
-                    <h4>How do I get the ₹80 UPI discount?</h4>
-                    <p>Select "UPI / QR Payment" during checkout to automatically deduct ₹80 per item from your total.</p>
-                    <h4>What fit do your garments follow?</h4>
-                    <p>Our tees and hoodies feature a relaxed, drop-shoulder streetwear fit. Choose your regular size for an oversized silhouette, or size down for a standard fit.</p>
+                    <div class="dark-policy-card">
+                        <h4>How do I return or exchange an order?</h4>
+                        <p>Open My Orders, tap your Delivered order within 3 days, and select "Exchange Size" or "Return / Refund". Upload a clear photo of the garment and submit.</p>
+                    </div>
+                    <div class="dark-policy-card">
+                        <h4>How long does refund payout take?</h4>
+                        <p>Once the rider picks up the returned parcel, your refund is sent directly to your UPI ID or Bank Account along with a UTR transaction ID.</p>
+                    </div>
+                    <div class="dark-policy-card">
+                        <h4>How do I get ₹80 OFF per item?</h4>
+                        <p>Select "UPI / QR Payment" during checkout to automatically apply ₹80 instant discount per item and unlock priority 24-hour dispatch.</p>
+                    </div>
                 `;
             } else if (type === 'size') {
-                titleEl.innerText = 'Streetwear Size Chart (Inches)';
+                titleEl.innerText = 'Streetwear Size Chart';
                 bodyEl.innerHTML = `
-                    <h4>Oversized Hoodies & Tees</h4>
-                    <p><strong>S:</strong> Chest 42" | Length 27.5"<br>
-                    <strong>M:</strong> Chest 44" | Length 28.5"<br>
-                    <strong>L:</strong> Chest 46" | Length 29.5"<br>
-                    <strong>XL:</strong> Chest 48" | Length 30.5"<br>
-                    <strong>XXL:</strong> Chest 50" | Length 31.5"</p>
+                    <div class="dark-policy-card">
+                        <h4>Oversized Hoodies & Tees (Inches)</h4>
+                        <p style="line-height:1.9;">
+                            <strong style="color:#FFFFFF;">S:</strong> Chest 42" &nbsp;|&nbsp; Length 27.5"<br>
+                            <strong style="color:#FFFFFF;">M:</strong> Chest 44" &nbsp;|&nbsp; Length 28.5"<br>
+                            <strong style="color:#FFFFFF;">L:</strong> Chest 46" &nbsp;|&nbsp; Length 29.5"<br>
+                            <strong style="color:#FFFFFF;">XL:</strong> Chest 48" &nbsp;|&nbsp; Length 30.5"<br>
+                            <strong style="color:#FFFFFF;">XXL:</strong> Chest 50" &nbsp;|&nbsp; Length 31.5"
+                        </p>
+                    </div>
                 `;
             }
             document.getElementById('legal-modal')?.classList.add('active');
         };
         window.app.closeLegalModal = () => document.getElementById('legal-modal')?.classList.remove('active');
         
-        // CHECKOUT TOTAL CALCULATION (₹80 UPI DISCOUNT PER ITEM PRESERVED)
+        // CHECKOUT TOTAL CALCULATION
         window.app.updateCheckoutTotal = () => {
             const paymentMethodInput = document.querySelector('input[name="payment_method"]:checked');
             const paymentMethod = paymentMethodInput ? paymentMethodInput.value : 'UPI';
@@ -3103,7 +3729,6 @@
             }
 
             try {
-                // MACRODROID NODE: 'gateway_lock' (UNCHANGED)
                 const lockRef = ref(db, 'gateway_lock');
                 const now = Date.now();
                 const lockSnap = await get(lockRef);
@@ -3131,7 +3756,6 @@
                     createdAt: now
                 });
 
-                // Attach real-time gateway listener ONLY while payment is waiting
                 startGatewayLockListener();
 
                 baseOrderData.paymentId = 'PAY_' + Date.now() + Math.random().toString(36).substring(2, 7).toUpperCase();
@@ -3238,6 +3862,162 @@
             }).catch(() => showToast('Order placement failed. Contact Support.'));
         };
 
+        // =========================================================
+        // CUSTOMER ORDER CANCELLATION (ONLY BEFORE ADMIN CONFIRMATION)
+        // =========================================================
+        window.app.cancelCustomerOrder = async (orderId) => {
+            const o = state.orders.find(ord => ord.id === orderId);
+            if (!o) return;
+            const st = (o.status || 'Pending').toLowerCase();
+            if (!['pending', 'processing'].includes(st)) {
+                return showToast('Order already confirmed and cannot be cancelled.');
+            }
+            showLoader();
+            try {
+                await update(ref(db, `orders/${orderId}`), {
+                    status: 'Cancelled',
+                    cancelledBy: 'Customer',
+                    cancelledAt: new Date().toISOString()
+                });
+                o.status = 'Cancelled';
+                showToast('Order Cancelled');
+                renderOrdersList();
+                window.app.openOrderDetailSheet(orderId);
+            } catch (err) {
+                showToast('Unable to cancel order');
+            } finally {
+                hideLoader();
+            }
+        };
+
+        // =========================================================
+        // 3-DAY RETURN (REFUND) & EXCHANGE FORM HANDLERS
+        // =========================================================
+        window.app.openReturnModal = (orderId, defaultType = 'Exchange') => {
+            document.getElementById('return-request-form')?.reset();
+            document.getElementById('ret-order-id').value = orderId;
+            document.getElementById('ret-type').value = defaultType;
+            document.getElementById('ret-img-preview-box')?.classList.add('hidden');
+            window.app.toggleReturnFormFields();
+            window.app.toggleRefundMethodInputs();
+            document.getElementById('return-request-modal')?.classList.add('active');
+        };
+
+        window.app.closeReturnModal = () => {
+            document.getElementById('return-request-modal')?.classList.remove('active');
+        };
+
+        window.app.toggleReturnFormFields = () => {
+            const type = document.getElementById('ret-type')?.value || 'Exchange';
+            const sizeGroup = document.getElementById('ret-exchange-size-group');
+            const refundGroup = document.getElementById('ret-refund-payment-group');
+            const titleEl = document.getElementById('ret-modal-title');
+            if (type === 'Return') {
+                sizeGroup?.classList.add('hidden');
+                refundGroup?.classList.remove('hidden');
+                if (titleEl) titleEl.innerText = 'Request Return & Refund';
+            } else {
+                sizeGroup?.classList.remove('hidden');
+                refundGroup?.classList.add('hidden');
+                if (titleEl) titleEl.innerText = 'Request Size Exchange';
+            }
+        };
+
+        window.app.toggleRefundMethodInputs = () => {
+            const method = document.getElementById('ret-refund-method')?.value || 'UPI';
+            const upiBox = document.getElementById('ret-upi-box');
+            const bankBox = document.getElementById('ret-bank-box');
+            if (method === 'BANK') {
+                upiBox?.classList.add('hidden');
+                bankBox?.classList.remove('hidden');
+            } else {
+                upiBox?.classList.remove('hidden');
+                bankBox?.classList.add('hidden');
+            }
+        };
+
+        document.getElementById('ret-image-file')?.addEventListener('change', (e) => {
+            const file = e.target.files?.[0];
+            const box = document.getElementById('ret-img-preview-box');
+            const img = document.getElementById('ret-img-preview');
+            if (file && box && img) {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    img.src = reader.result;
+                    box.classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        window.app.submitReturnRequest = async (e) => {
+            e.preventDefault();
+            const orderId = document.getElementById('ret-order-id')?.value;
+            const o = state.orders.find(ord => ord.id === orderId);
+            if (!o || !db) return;
+
+            const type = document.getElementById('ret-type')?.value || 'Exchange';
+            const newSize = type === 'Exchange' ? (document.getElementById('ret-new-size')?.value || 'M') : null;
+            const reasonCategory = document.getElementById('ret-reason-select')?.value || '';
+            const notes = document.getElementById('ret-notes')?.value.trim() || '';
+            const fileInput = document.getElementById('ret-image-file');
+
+            if (!fileInput?.files?.length) {
+                return showToast('Please upload a product photo');
+            }
+
+            let refundDetails = null;
+            if (type === 'Return') {
+                const refundMethod = document.getElementById('ret-refund-method')?.value || 'UPI';
+                if (refundMethod === 'UPI') {
+                    const upiId = document.getElementById('ret-upi-id')?.value.trim();
+                    if (!upiId) return showToast('Please enter your UPI ID for refund');
+                    refundDetails = { method: 'UPI', upiId };
+                } else {
+                    const holder = document.getElementById('ret-bank-holder')?.value.trim();
+                    const accNo = document.getElementById('ret-bank-acc')?.value.trim();
+                    const ifsc = document.getElementById('ret-bank-ifsc')?.value.trim().toUpperCase();
+                    if (!holder || !accNo || !ifsc) return showToast('Please fill complete bank details');
+                    refundDetails = { method: 'BANK', holder, accNo, ifsc };
+                }
+            }
+
+            const btn = document.getElementById('btn-submit-return');
+            if (btn) { btn.disabled = true; btn.innerText = 'Uploading Photo...'; }
+            showLoader();
+
+            try {
+                const compressedPhoto = await compressImageToBase64(fileInput.files[0]);
+                const returnRequestPayload = {
+                    type: type,
+                    status: 'Requested',
+                    reason: reasonCategory,
+                    notes: notes,
+                    newSize: newSize,
+                    image: compressedPhoto,
+                    refundDetails: refundDetails,
+                    pickupSlot: '',
+                    refundUtr: '',
+                    requestedAt: new Date().toISOString()
+                };
+
+                await update(ref(db, `orders/${orderId}`), {
+                    returnRequest: returnRequestPayload
+                });
+
+                o.returnRequest = returnRequestPayload;
+                window.app.closeReturnModal();
+                showToast(`${type} Request Submitted`);
+                renderOrdersList();
+                window.app.openOrderDetailSheet(orderId);
+            } catch (err) {
+                showToast('Failed to submit request');
+            } finally {
+                if (btn) { btn.disabled = false; btn.innerText = 'Confirm Request'; }
+                hideLoader();
+            }
+        };
+
         window.app.filterOrders = (statusFilter, btnEl) => {
             state.orderFilter = statusFilter;
             state.ordersVisibleCount = ORDERS_PAGE_SIZE;
@@ -3251,7 +4031,7 @@
             renderOrdersList();
         };
 
-        // ORDER DETAILS & TRACKING VIEW (DELIVERY BOY PHONE REPLACES CONTACT SUPPORT WHEN ASSIGNED)
+        // ORDER DETAILS & TRACKING VIEW
         window.app.openOrderDetailSheet = (orderId) => {
             const o = state.orders.find(ord => ord.id === orderId);
             if (!o) return;
@@ -3266,48 +4046,179 @@
             }
 
             const firstItem = o.items[0] || {};
-            const stLower = (o.status || 'Processing').toLowerCase();
+            const stLower = (o.status || 'Pending').toLowerCase();
+            const isPending = ['pending', 'processing'].includes(stLower);
+            const isCancelled = ['cancelled', 'declined'].includes(stLower);
+            const isConfirmedOrBeyond = ['confirmed', 'packed', 'shipped', 'dispatched', 'out for delivery', 'delivered'].includes(stLower);
             const isDelivered = stLower === 'delivered';
-            const statusPill = isDelivered
-                ? `<span class="status-pill-badge status-pill-delivered">● Delivered</span>`
-                : `<span class="status-pill-badge status-pill-processing">● ${o.status || 'Processing'}</span>`;
 
-            const statusMap = { 'pending': 0, 'processing': 0, 'confirmed': 0, 'packed': 0, 'shipped': 1, 'dispatched': 1, 'out for delivery': 2, 'delivered': 3 };
-            const currentStep = statusMap[stLower] ?? 0;
+            const deliveredTimeMs = o.deliveredAt ? new Date(o.deliveredAt).getTime() : (o.updatedAt ? new Date(o.updatedAt).getTime() : new Date(o.timestamp).getTime());
+            const withinThreeDays = isDelivered && (Date.now() - deliveredTimeMs <= THREE_DAYS_MS);
+            const retReq = o.returnRequest || null;
 
-            const orderDateStr = new Date(o.timestamp).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
-            const timelineSteps = [
-                { title: 'Order Placed', sub: orderDateStr },
-                { title: 'Shipped', sub: currentStep >= 1 ? 'Dispatched from studio' : 'Awaiting dispatch' },
-                { title: 'Out for Delivery', sub: currentStep >= 2 ? 'Courier on the way' : 'Will be updated soon' },
-                { title: 'Delivered', sub: currentStep >= 3 ? 'Package delivered' : 'Will be updated soon' }
-            ];
+            let statusPill = `<span class="status-pill-badge status-pill-processing">● ${o.status || 'Pending'}</span>`;
+            if (isDelivered) statusPill = `<span class="status-pill-badge status-pill-delivered">● Delivered</span>`;
+            if (isCancelled) statusPill = `<span class="status-pill-badge status-pill-cancelled">● ${o.status}</span>`;
+            if (retReq) statusPill = `<span class="status-pill-badge status-pill-return">● ${retReq.type}: ${retReq.status}</span>`;
 
-            const timelineHtml = timelineSteps.map((step, idx) => {
-                const isDone = idx < currentStep || (idx === 3 && currentStep === 3);
-                const isCurrent = idx === currentStep && currentStep < 3;
-                const dotClass = isDone ? 'done' : (isCurrent ? 'current' : '');
-                const iconHtml = isDone ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>` : '';
-                return `<div class="od-timeline-row">
-                    <div class="od-timeline-line ${idx < currentStep ? 'done' : ''}"></div>
-                    <div class="od-timeline-dot ${dotClass}">${iconHtml}</div>
-                    <div>
-                        <div style="font-size:0.84rem; font-weight:800; color:${idx <= currentStep ? '#09090B' : '#71717A'};">${step.title}</div>
-                        <div style="font-size:0.72rem; color:#71717A; margin-top:2px;">${step.sub}</div>
+            let heroHeading = 'Order Placed Successfully!';
+            let heroSub = 'Awaiting studio confirmation';
+            if (isCancelled) {
+                heroHeading = 'Order Cancelled';
+                heroSub = 'This order has been cancelled';
+            } else if (retReq) {
+                heroHeading = `${retReq.type} ${retReq.status}`;
+                heroSub = retReq.status === 'Requested' ? 'Our team is reviewing your request & photo' : 'Doorstep pickup & resolution active';
+            } else if (isDelivered) {
+                heroHeading = 'Order Delivered';
+                heroSub = withinThreeDays ? '3-Day return & size exchange window active' : 'Delivered to your shipping address';
+            } else if (isConfirmedOrBeyond) {
+                heroHeading = 'Order Confirmed';
+                heroSub = 'Your order is confirmed and in motion';
+            }
+
+            let trackingSectionHtml = '';
+
+            if (retReq) {
+                if (retReq.status === 'Requested') {
+                    trackingSectionHtml = `
+                        <div style="background:#F5F3FF; border:1px solid #DDD6FE; border-radius:14px; padding:14px; margin-bottom:16px;">
+                            <div style="font-size:0.84rem; font-weight:800; color:#5B21B6; margin-bottom:4px;">${retReq.type} Request Under Review</div>
+                            <div style="font-size:0.75rem; color:#6D28D9; line-height:1.45;">Reason: ${retReq.reason}${retReq.newSize ? ` • Requested Size: ${retReq.newSize}` : ''}<br>Once approved by our team, your doorstep pickup schedule will appear here.</div>
+                        </div>
+                    `;
+                } else if (retReq.status === 'Rejected') {
+                    trackingSectionHtml = `
+                        <div style="background:#FEF2F2; border:1px solid #FECACA; border-radius:14px; padding:14px; margin-bottom:16px;">
+                            <div style="font-size:0.84rem; font-weight:800; color:#B91C1C; margin-bottom:4px;">${retReq.type} Request Declined</div>
+                            <div style="font-size:0.75rem; color:#DC2626;">${retReq.adminNote || 'Please contact WhatsApp support for assistance.'}</div>
+                        </div>
+                    `;
+                } else {
+                    const rSteps = retReq.type === 'Return'
+                        ? [
+                            { title: 'Return Approved', sub: 'Request verified by studio' },
+                            { title: 'Pickup Scheduled', sub: retReq.pickupSlot ? `Pickup Time: ${retReq.pickupSlot}` : 'Rider slot being assigned' },
+                            { title: 'Item Picked Up', sub: 'Garment collected from doorstep' },
+                            { title: 'Refund Processed', sub: retReq.refundUtr ? `Refund Sent • UTR: ${retReq.refundUtr}` : 'Sent to your UPI / Bank after pickup' }
+                          ]
+                        : [
+                            { title: 'Exchange Approved', sub: `Replacement Size: ${retReq.newSize || 'Requested'}` },
+                            { title: 'Pickup Scheduled', sub: retReq.pickupSlot ? `Pickup Time: ${retReq.pickupSlot}` : 'Rider slot being assigned' },
+                            { title: 'Old Item Picked Up & Replacement Shipped', sub: 'Replacement piece dispatched' },
+                            { title: 'Replacement Delivered', sub: 'Exchange completed' }
+                          ];
+
+                    const rMap = { 'approved': 0, 'pickup scheduled': 1, 'picked up': 2, 'replacement shipped': 2, 'completed': 3, 'refunded': 3, 'delivered': 3 };
+                    const rIdx = rMap[(retReq.status || 'approved').toLowerCase()] ?? 1;
+
+                    trackingSectionHtml = `
+                        ${retReq.pickupSlot ? `<div style="background:#F0FDF4; border:1px solid #BBF7D0; border-radius:12px; padding:11px 13px; margin-bottom:14px; display:flex; align-items:center; gap:10px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                            <div>
+                                <div style="font-size:0.72rem; font-weight:700; color:#15803D; text-transform:uppercase;">Scheduled Doorstep Pickup</div>
+                                <div style="font-size:0.84rem; font-weight:800; color:#09090B;">${retReq.pickupSlot}</div>
+                            </div>
+                        </div>` : ''}
+                        <div style="padding: 4px 4px 18px;">
+                            ${rSteps.map((step, idx) => {
+                                const isDone = idx < rIdx || (idx === 3 && rIdx === 3);
+                                const isCurrent = idx === rIdx && rIdx < 3;
+                                const dotClass = isDone ? 'done' : (isCurrent ? 'current' : '');
+                                const iconHtml = isDone ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>` : '';
+                                return `<div class="od-timeline-row">
+                                    <div class="od-timeline-line ${idx < rIdx ? 'done' : ''}"></div>
+                                    <div class="od-timeline-dot ${dotClass}">${iconHtml}</div>
+                                    <div>
+                                        <div style="font-size:0.84rem; font-weight:800; color:${idx <= rIdx ? '#09090B' : '#71717A'};">${step.title}</div>
+                                        <div style="font-size:0.72rem; color:#52525B; margin-top:2px;">${step.sub}</div>
+                                    </div>
+                                </div>`;
+                            }).join('')}
+                        </div>
+                    `;
+                }
+            } else if (isConfirmedOrBeyond) {
+                const statusMap = { 'confirmed': 0, 'packed': 0, 'shipped': 1, 'dispatched': 1, 'out for delivery': 2, 'delivered': 3 };
+                const currentStep = statusMap[stLower] ?? 0;
+                const orderDateStr = new Date(o.timestamp).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+                const timelineSteps = [
+                    { title: 'Order Confirmed', sub: orderDateStr },
+                    { title: 'Shipped', sub: currentStep >= 1 ? 'Dispatched from NOVALREVOLT studio' : 'Preparing for dispatch' },
+                    { title: 'Out for Delivery', sub: currentStep >= 2 ? 'Delivery partner is on the way' : 'Will be updated soon' },
+                    { title: 'Delivered', sub: currentStep >= 3 ? 'Package delivered' : 'Will be updated soon' }
+                ];
+
+                trackingSectionHtml = `
+                    <div style="padding: 4px 4px 18px;">
+                        ${timelineSteps.map((step, idx) => {
+                            const isDone = idx < currentStep || (idx === 3 && currentStep === 3);
+                            const isCurrent = idx === currentStep && currentStep < 3;
+                            const dotClass = isDone ? 'done' : (isCurrent ? 'current' : '');
+                            const iconHtml = isDone ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>` : '';
+                            return `<div class="od-timeline-row">
+                                <div class="od-timeline-line ${idx < currentStep ? 'done' : ''}"></div>
+                                <div class="od-timeline-dot ${dotClass}">${iconHtml}</div>
+                                <div>
+                                    <div style="font-size:0.84rem; font-weight:800; color:${idx <= currentStep ? '#09090B' : '#71717A'};">${step.title}</div>
+                                    <div style="font-size:0.72rem; color:#71717A; margin-top:2px;">${step.sub}</div>
+                                </div>
+                            </div>`;
+                        }).join('')}
                     </div>
-                </div>`;
-            }).join('');
+                `;
+            } else if (isPending) {
+                trackingSectionHtml = `
+                    <div style="background:#FFF7ED; border:1px solid #FED7AA; border-radius:14px; padding:13px 14px; margin-bottom:16px;">
+                        <div style="font-size:0.82rem; font-weight:800; color:#9A3412;">Awaiting Studio Confirmation</div>
+                        <div style="font-size:0.74rem; color:#C2410C; margin-top:2px;">Live shipment tracking will appear once your order is confirmed. You can still cancel below before confirmation.</div>
+                    </div>
+                `;
+            }
 
-            const trackActionHtml = o.deliveryLink
-                ? `<a href="${o.deliveryLink}" target="_blank" style="width:100%; padding:14px; border-radius:999px; background:#09090B; color:#FFFFFF; font-size:0.84rem; font-weight:700; display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:10px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg> Track Order</a>`
-                : `<button type="button" onclick="window.app.closeOrderDetailSheet()" style="width:100%; padding:14px; border-radius:999px; background:#09090B; color:#FFFFFF; font-size:0.84rem; font-weight:700; display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:10px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg> Track Order</button>`;
+            let primaryActionButtonsHtml = '';
+
+            if (isPending && !isCancelled) {
+                primaryActionButtonsHtml = `
+                    <button type="button" onclick="window.app.cancelCustomerOrder('${o.id}')" class="btn-danger-outline" style="margin-bottom:10px;">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                        Cancel Order
+                    </button>
+                `;
+            } else if (isConfirmedOrBeyond && !retReq) {
+                if (o.deliveryLink) {
+                    primaryActionButtonsHtml += `<a href="${o.deliveryLink}" target="_blank" style="width:100%; padding:14px; border-radius:999px; background:#09090B; color:#FFFFFF; font-size:0.84rem; font-weight:700; display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:10px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg> Track Order</a>`;
+                }
+
+                if (withinThreeDays) {
+                    primaryActionButtonsHtml += `
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+                            <button type="button" onclick="window.app.openReturnModal('${o.id}', 'Exchange')" style="padding:13px 10px; border-radius:999px; background:#09090B; color:#FFFFFF; font-size:0.78rem; font-weight:700;">Exchange Size</button>
+                            <button type="button" onclick="window.app.openReturnModal('${o.id}', 'Return')" style="padding:13px 10px; border-radius:999px; border:1.5px solid #09090B; background:#FFFFFF; color:#09090B; font-size:0.78rem; font-weight:700;">Return / Refund</button>
+                        </div>
+                    `;
+                }
+            }
 
             const hasDeliveryBoy = o.deliveryBoy && o.deliveryBoy.phone && o.deliveryBoy.phone.trim() !== '';
-            const bottomSecondaryActionHtml = hasDeliveryBoy
-                ? `<a href="tel:${o.deliveryBoy.phone.trim()}" style="width:100%; padding:13px; border-radius:999px; border:1.5px solid #09090B; background:#FFFFFF; color:#09090B; font-size:0.84rem; font-weight:700; display:flex; align-items:center; justify-content:center; gap:8px;">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                    Call Delivery Partner${o.deliveryBoy.name ? ` (${o.deliveryBoy.name})` : ''} • ${o.deliveryBoy.phone}
-                  </a>`
+            const riderName = (o.deliveryBoy?.name || 'Delivery Partner').trim();
+            const riderPhone = (o.deliveryBoy?.phone || '').trim();
+
+            const bottomContactHtml = hasDeliveryBoy
+                ? `<div class="rider-contact-card">
+                    <div style="display:flex; align-items:center; gap:11px; min-width:0;">
+                        <div class="rider-avatar-badge">${riderName.charAt(0).toUpperCase()}</div>
+                        <div style="min-width:0;">
+                            <div style="font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#52525B;">Delivery Executive</div>
+                            <div style="font-size:0.88rem; font-weight:800; color:#09090B; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${riderName}</div>
+                            <div style="font-size:0.76rem; font-weight:600; color:#3F3F46;">${riderPhone}</div>
+                        </div>
+                    </div>
+                    <a href="tel:${riderPhone}" class="rider-call-pill">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        Call
+                    </a>
+                  </div>`
                 : `<button type="button" onclick="window.app.closeOrderDetailSheet(); window.app.navigate('support');" style="width:100%; padding:13px; border-radius:999px; border:1.5px solid #09090B; background:#FFFFFF; color:#09090B; font-size:0.84rem; font-weight:700; display:flex; align-items:center; justify-content:center; gap:8px;">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>
                     Contact Support
@@ -3315,12 +4226,14 @@
 
             body.innerHTML = `
                 <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
-                    <div style="width:40px; height:40px; border-radius:50%; background:#09090B; color:#FFFFFF; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <div style="width:40px; height:40px; border-radius:50%; background:${isCancelled ? '#DC2626' : '#09090B'}; color:#FFFFFF; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                        ${isCancelled 
+                            ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`
+                            : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"></polyline></svg>`}
                     </div>
                     <div>
-                        <div style="font-size:1.05rem; font-weight:900; color:#09090B;">Order Placed Successfully!</div>
-                        <div style="font-size:0.76rem; color:#52525B;">Your order has been confirmed</div>
+                        <div style="font-size:1.05rem; font-weight:900; color:#09090B;">${heroHeading}</div>
+                        <div style="font-size:0.76rem; color:#52525B;">${heroSub}</div>
                     </div>
                 </div>
 
@@ -3329,7 +4242,7 @@
                     ${statusPill}
                 </div>
 
-                <div style="background:#F4F4F5; border-radius:14px; padding:12px; display:flex; gap:12px; align-items:center; margin-bottom:18px;">
+                <div style="background:#F4F4F5; border-radius:14px; padding:12px; display:flex; gap:12px; align-items:center; margin-bottom:16px;">
                     <img src="${resolveMediaUrl(firstItem.image)}" style="width:66px; height:76px; border-radius:10px; object-fit:cover; background:#E4E4E7;" alt="${firstItem.title || 'Item'}">
                     <div style="flex:1; min-width:0;">
                         <div style="font-size:0.86rem; font-weight:800; color:#09090B;">${firstItem.title || 'Garment'}${o.items.length > 1 ? ` + ${o.items.length - 1} more` : ''}</div>
@@ -3338,12 +4251,9 @@
                     </div>
                 </div>
 
-                <div style="padding: 4px 4px 20px;">
-                    ${timelineHtml}
-                </div>
-
-                ${trackActionHtml}
-                ${bottomSecondaryActionHtml}
+                ${trackingSectionHtml}
+                ${primaryActionButtonsHtml}
+                ${bottomContactHtml}
             `;
 
             sheet.classList.add('active');
@@ -3364,9 +4274,10 @@
             if (state.orderFilter !== 'all') {
                 filtered = state.orders.filter(o => {
                     const st = (o.status || 'pending').toLowerCase();
-                    if (state.orderFilter === 'processing') return ['pending', 'processing', 'confirmed', 'packed'].includes(st);
-                    if (state.orderFilter === 'shipped') return ['shipped', 'dispatched', 'out for delivery'].includes(st);
-                    if (state.orderFilter === 'delivered') return st === 'delivered';
+                    if (state.orderFilter === 'processing') return ['pending', 'processing', 'confirmed', 'packed'].includes(st) && !o.returnRequest;
+                    if (state.orderFilter === 'shipped') return ['shipped', 'dispatched', 'out for delivery'].includes(st) && !o.returnRequest;
+                    if (state.orderFilter === 'delivered') return st === 'delivered' && !o.returnRequest;
+                    if (state.orderFilter === 'returns') return Boolean(o.returnRequest);
                     return true;
                 });
             }
@@ -3382,16 +4293,17 @@
             container.innerHTML = visibleOrders.map(o => {
                 const firstItem = o.items[0] || {};
                 const totalQty = o.items.reduce((acc, i) => acc + (i.qty || 1), 0);
-                const stLower = (o.status || 'Processing').toLowerCase();
+                const stLower = (o.status || 'Pending').toLowerCase();
                 const isDelivered = stLower === 'delivered';
-                const statusBadge = isDelivered 
-                    ? `<span class="status-pill-badge status-pill-delivered">Delivered</span>`
-                    : `<span class="status-pill-badge status-pill-processing">${o.status || 'Processing'}</span>`;
+                const isCancelled = ['cancelled', 'declined'].includes(stLower);
+                const isConfirmedOrBeyond = ['confirmed', 'packed', 'shipped', 'dispatched', 'out for delivery', 'delivered'].includes(stLower);
 
-                const hasDeliveryBoy = o.deliveryBoy && o.deliveryBoy.phone && o.deliveryBoy.phone.trim() !== '';
-                const secondaryBtn = hasDeliveryBoy
-                    ? `<a href="tel:${o.deliveryBoy.phone.trim()}" onclick="event.stopPropagation();" class="btn-secondary" style="padding:8px 12px; font-size:0.74rem; width:auto;">Call Rider</a>`
-                    : `<button type="button" onclick="window.app.openOrderDetailSheet('${o.id}')" class="btn-secondary" style="padding:8px 14px; font-size:0.74rem; width:auto;">Track Order →</button>`;
+                let statusBadge = `<span class="status-pill-badge status-pill-processing">${o.status || 'Pending'}</span>`;
+                if (isDelivered) statusBadge = `<span class="status-pill-badge status-pill-delivered">Delivered</span>`;
+                if (isCancelled) statusBadge = `<span class="status-pill-badge status-pill-cancelled">${o.status}</span>`;
+                if (o.returnRequest) statusBadge = `<span class="status-pill-badge status-pill-return">${o.returnRequest.type}: ${o.returnRequest.status}</span>`;
+
+                const actionLabel = isConfirmedOrBeyond ? 'Track Order →' : 'View Details →';
 
                 return `<div class="order-card" onclick="window.app.openOrderDetailSheet('${o.id}')" style="cursor:pointer;">
                     <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
@@ -3407,7 +4319,7 @@
                             <div style="font-weight:800; font-size:0.95rem;">${formatCurrency(o.totalAmount)}</div>
                             <div style="font-size:0.74rem; color:var(--text-secondary); margin-top:2px;">${totalQty} ${totalQty === 1 ? 'Item' : 'Items'} • ${o.paymentMethod || 'UPI'}</div>
                             <div style="margin-top:8px; display:flex; justify-content:flex-end;">
-                                ${secondaryBtn}
+                                <button type="button" onclick="event.stopPropagation(); window.app.openOrderDetailSheet('${o.id}')" class="btn-secondary" style="padding:7px 14px; font-size:0.74rem; width:auto;">${actionLabel}</button>
                             </div>
                         </div>
                     </div>
@@ -3459,7 +4371,6 @@
                 state.ordersVisibleCount = ORDERS_PAGE_SIZE;
                 renderOrdersList();
             } catch (error) {
-                // Fallback if index is not yet created in Firebase Rules
                 try {
                     const snap = await get(query(ref(db, 'orders'), limitToLast(25)));
                     if (snap.exists()) {
@@ -3491,7 +4402,6 @@
             });
         };
 
-        // SAFE MODULE INITIALIZATION (NO RACE CONDITION WITH DOMContentLoaded)
         const initStorefrontApp = () => {
             const urlParams = new URLSearchParams(window.location.search);
             const productId = urlParams.get('id');
