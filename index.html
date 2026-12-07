@@ -3762,7 +3762,7 @@
                 window.app.currentOrderData = baseOrderData;
                 localStorage.setItem('novarevolt_pending_upi_order', JSON.stringify(baseOrderData));
 
-                const upiString = `upi://pay?pa=9266135090@ptyes&pn=NOVALREVOLT&am=${finalTotalAmount}&cu=INR`;
+                const upiString = `upi://pay?pa=8272080428@fam&pn=NOVALREVOLT&am=${finalTotalAmount}&cu=INR`;
 
                 const ts = document.getElementById('pg-timeout-screen');
                 if(ts) { ts.querySelector('h3').innerText = 'Session Expired'; ts.querySelector('p').innerText = 'Payment window timed out. The lock has been released.'; }
